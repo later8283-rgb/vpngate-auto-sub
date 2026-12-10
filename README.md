@@ -1,0 +1,42 @@
+# vpngate-home：日本家宽技能包
+
+把 VPN Gate 的公开志愿者节点，变成能长期用的日本家庭宽带出口：节点池自动筛选、实测存活、自动换班、自动保鲜。出口是日本居民家的宽带，不是机房 IP。本仓库是技能包——给智能体执行，人也能照着做；只含脚本与模板，不含任何节点数据和现成订阅。
+
+## 获取
+
+```bash
+git clone https://github.com/erick-hj010/vpngate-auto-sub.git
+cd vpngate-auto-sub
+```
+
+或者用 skills CLI 装成智能体技能（一条命令装进你用的那个智能体，Muse、Codex、Gemini CLI、OpenCode、Cursor、Antigravity 等 20 多种都认）：
+
+```bash
+npx skills add erick-hj010/vpngate-auto-sub
+```
+
+## 有智能体：一句话
+
+不挑品牌：Muse、Codex、Gemini CLI、OpenCode、Cursor、Antigravity……任何能跑命令、能读写文件的智能体都行。把本仓库链接发给它，说：
+
+> 照 SKILL.md 给我搭日本家宽。
+
+它会先盘点你手里有什么——有机场订阅走合并、有一台境外小机走网关、人在海外直连、什么都没有就用免费 Cloudflare 账号做 Worker 前置——然后部署、挂好自动保鲜、把入口链接交给你。
+
+## 没智能体：手动路径
+
+照 `SKILL.md` 做，顺序是：第 0 步选形态 → 按形态的步骤执行。三个脚本：
+
+- `scripts/build_clash.py`：拉清单 → 验 IP 排位 → 生成带自动测速组的 Mihomo 订阅（订阅形态与合并形态用）
+- `scripts/harvest.py`：跑在境外小机上的收割器，每 30 分钟实测全池、养池、换班、管钉死入口（网关形态用）
+- `scripts/deploy_worker.py`：把前置 Worker 推到你自己的 Cloudflare 免费账号并绑域名（Worker 前置形态用，不用服务器）
+
+模板在 `templates/`：机场合并配置、网关配置、Worker 前置代码与 Worker 合并配置各一份，占位符都有注释。
+
+## 纪律（三行版，细则在 SKILL.md）
+
+- 注册登录用钉死入口或手动钉节点，全程不换 IP；钉死入口断了就是断了，不自动跳 IP
+- 重要账号、密码、支付永不走这条线；它只配侦察、比价、注册前线
+- 客户端内核必须 ≥ Mihomo 1.19.34，旧版不认 OpenVPN 节点、导入全红先升级客户端
+
+节点来源：VPN Gate（筑波大学公开学术项目）公开清单。IP 检测：ip-api.com（proxy/hosting 字段）。
